@@ -1,0 +1,803 @@
+/* ==========================================================================
+   宋器茶录 × 东方茶事 · 宋代清秀 vs 现代清新双色板与杂志画报样式
+   - 现代 · 清新色板：晨雾白 #F7FAF8 / 薄荷雾 #E4EFEA / 深苔墨 #1E2B27 / 新芽绿 #7FC4A4 / 茶园绿 #2F7D62 / 柠檬茶黄 #E8D36A
+   - 古今过渡色：茶汤琥珀 #C8A15A（串联切换器与左右分屏古今对照）
+   ========================================================================== */
+
+/* 顶部不换行防挤压 */
+.brand,
+.brand-name,
+.era-switcher,
+.era-btn,
+.nav-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 顶部古今切换器 —— 以茶汤琥珀 #C8A15A 作为古今过渡纽带 */
+.era-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--accent-amber);
+  border-radius: 999px;
+  background-color: rgba(200, 161, 90, 0.08);
+}
+
+.era-btn {
+  min-height: 32px;
+  padding: 0.18rem 0.95rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  transition: background-color 180ms var(--ease-museum),
+              color 180ms var(--ease-museum),
+              transform 120ms var(--ease-museum);
+}
+
+.era-btn:active {
+  transform: scale(0.97);
+}
+
+.era-btn[aria-pressed="true"] {
+  background-color: var(--accent-amber);
+  color: #ffffff;
+}
+
+/* 严格按当前卷显隐 */
+.era-volume[hidden],
+.site-nav[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   现代 · 清新色板（晨雾白 + 薄荷雾 + 新芽绿 + 茶园绿 + 柠檬茶黄）
+   ========================================================================== */
+html[data-era="modern"] {
+  --bg-canvas: #f7faf8;            /* 晨雾白（白里带一点冷绿） */
+  --bg-canvas-elevated: #e4efea;   /* 薄荷雾 */
+  --bg-canvas-subtle: #d8e8e0;
+  --ink-primary: #1e2b27;          /* 深苔墨 */
+  --ink-secondary: #62716b;        /* 雾灰绿 */
+  --ink-muted: #7e8d87;
+  --accent-leaf: #7fc4a4;          /* 新芽绿（装饰/色块） */
+  --accent-celadon: #2f7d62;       /* 茶园绿（文字/按钮，对比度 >= 4.5:1） */
+  --accent-celadon-soft: rgba(127, 196, 164, 0.28);
+  --accent-lemon: #e8d36a;         /* 柠檬茶黄（小面积点缀标签） */
+  --accent-cinnabar: #2f7d62;      /* 现代卷印记改用茶园绿，干净清透 */
+  --rule-hairline: rgba(30, 43, 39, 0.10); /* 玻璃线 */
+  --rule-strong: rgba(30, 43, 39, 0.24);
+  --font-serif: var(--font-modern);
+  --font-sans: var(--font-modern);
+  letter-spacing: 0.01em;
+}
+
+/* 现代卷：Google Flow 2K 晨雾新叶光影背景（干净清透，推窗见叶） */
+html[data-era="modern"] body {
+  background-image: url("../assets/images/flow-modern-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-blend-mode: normal;
+}
+
+/* 现代卷去掉宣纸颗粒纹理，改用极淡晨光冷绿渐变，推窗见叶 */
+html[data-era="modern"] body::before {
+  opacity: 0;
+}
+
+html[data-era="modern"] body::after {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(127, 196, 164, 0.14) 0%,
+    rgba(247, 250, 248, 0) 68%
+  );
+}
+
+html[data-era="modern"] .site-header.is-scrolled {
+  background-color: rgba(247, 250, 248, 0.9);
+}
+
+html[data-era="modern"] .brand-seal {
+  border-radius: 6px;
+  border-color: var(--accent-celadon);
+  color: var(--accent-celadon);
+}
+
+/* ==========================================================================
+   第一幕 · Rikumo 三栏非对称画报卷首（现代清新玻璃材质）
+   ========================================================================== */
+.rk-hero {
+  position: relative;
+  overflow-x: clip;
+  padding-top: 5.5rem;
+  padding-bottom: clamp(2.5rem, 5vh, 3.75rem);
+}
+
+.rk-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.rk-hero-panel {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 410px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--bg-canvas-elevated);
+  box-shadow: 0 12px 32px rgba(30, 43, 39, 0.07);
+}
+
+.rk-hero-panel img,
+.rk-hero-panel .rk-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(1.04) saturate(1.05);
+}
+
+.rk-hero-panel.is-cropped img {
+  transform: scale(1.06);
+}
+
+/* 顶部竖排细框标签 */
+.rk-vertical-badge {
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  z-index: 2;
+  padding: 0.85rem 0.45rem;
+  border: 1px solid rgba(247, 250, 248, 0.72);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: #f7faf8;
+  background-color: rgba(30, 43, 39, 0.34);
+  backdrop-filter: blur(6px);
+}
+
+.rk-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 3.8vw, 3rem) clamp(1.5rem, 2.8vw, 2.5rem) 2rem;
+  background-color: #ffffff;
+  border: 1px solid var(--rule-hairline);
+  border-bottom: 3px solid var(--accent-celadon);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(30, 43, 39, 0.05);
+}
+
+.rk-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(232, 211, 106, 0.32); /* 柠檬茶黄克制小标签 */
+  font-size: 0.74rem;
+  color: #4f4616;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.rk-hero-title {
+  margin-block: 1.4rem 1.1rem;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.rk-hero-en {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-celadon);
+  font-weight: 400;
+}
+
+.rk-hero-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.rk-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.65rem;
+  min-height: 40px;
+  padding: 0.35rem 1rem;
+  border-radius: 8px;
+  background-color: var(--bg-canvas-elevated);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--accent-celadon);
+  font-weight: 500;
+  transition: background-color 160ms var(--ease-museum), color 160ms var(--ease-museum);
+}
+
+.rk-inline-link:hover {
+  background-color: var(--accent-celadon);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   第二幕 · 错落实物茶鉴画报（Z 字形杂志排版 + 新芽绿装饰线 + 清新圆角投影）
+   ========================================================================== */
+.rk-spreads {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vh, 4.75rem);
+}
+
+.rk-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-inline: clamp(0.5rem, 2vw, 2.2rem);
+}
+
+/* 竖向装饰线：新芽绿到茶园绿的通透渐变 */
+.rk-spread::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  right: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent-leaf) 0%, var(--accent-celadon) 100%);
+}
+
+.rk-spread.is-reversed {
+  grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.15fr);
+}
+
+.rk-spread.is-reversed::after {
+  right: auto;
+  left: 0;
+}
+
+.rk-spread-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--bg-canvas-elevated);
+  aspect-ratio: 4 / 3.35;
+  box-shadow: 0 14px 36px rgba(30, 43, 39, 0.08);
+}
+
+.rk-spread-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(1.05) saturate(1.06);
+  transition: transform 700ms var(--ease-museum);
+}
+
+.rk-spread-photo:hover img {
+  transform: scale(1.03);
+}
+
+/* 中间竖排茶名 */
+.rk-vertical-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.15;
+  padding-inline: 0.35rem;
+}
+
+.rk-vertical-cat {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--accent-celadon);
+  margin-top: 0.55rem;
+}
+
+.rk-spread-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+  padding-inline: 0.5rem;
+}
+
+.rk-aside-meta {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--bg-canvas-elevated);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--accent-celadon);
+}
+
+.rk-aside-title {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.rk-aside-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.88;
+  text-wrap: pretty;
+}
+
+.rk-aside-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule-hairline);
+  width: 100%;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-aside-specs strong {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+/* 现代清新圆角按钮 */
+.rk-box-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  min-height: 42px;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--accent-celadon);
+  border-radius: 8px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--accent-celadon);
+  background: transparent;
+  transition: background-color 150ms var(--ease-museum),
+              color 150ms var(--ease-museum),
+              transform 120ms var(--ease-museum);
+}
+
+.rk-box-btn:hover {
+  background-color: var(--accent-celadon);
+  color: #ffffff;
+}
+
+.rk-box-btn:active {
+  transform: scale(0.97);
+}
+
+.rk-brew-drawer {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border-radius: 10px;
+  background-color: var(--bg-canvas-elevated);
+  border-left: 3px solid var(--accent-leaf);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  line-height: 1.85;
+}
+
+.rk-brew-drawer[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   第三幕 · 宽幅雾岚茶山横幅
+   ========================================================================== */
+.rk-wide-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  min-height: clamp(220px, 30vh, 310px);
+  display: grid;
+  place-items: center;
+  margin-block: clamp(1rem, 2.5vh, 1.75rem) clamp(2.5rem, 5vh, 3.75rem);
+  background-color: #264236;
+  box-shadow: 0 16px 40px rgba(30, 43, 39, 0.1);
+}
+
+.rk-wide-banner img,
+.rk-wide-banner .rk-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76) saturate(1.05);
+}
+
+.rk-wide-banner-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: #f7faf8;
+}
+
+.rk-wide-title {
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+
+.rk-wide-sub {
+  margin-top: 0.65rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.24em;
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   第四幕 · 古今茶事左右分屏对照（核心亮点：左宣纸白 vs 右晨雾白 + 茶汤琥珀分界线！）
+   ========================================================================== */
+.compare-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+  border-bottom: 1px solid var(--rule-hairline);
+  margin-bottom: clamp(2rem, 4.5vh, 3rem);
+}
+
+.compare-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--rule-hairline);
+  box-shadow: 0 14px 36px rgba(30, 43, 39, 0.06);
+}
+
+/* 左栏：宋代清秀（宣纸白 #F2EDE2 + 松烟墨 + 霞鹜文楷） */
+.compare-col:first-child {
+  background-color: #f2ede2;
+  color: #2b2a26;
+  font-family: var(--font-song);
+}
+
+.compare-col:first-child .era-pill {
+  color: #4a6b61;
+  background-color: rgba(143, 170, 161, 0.2);
+}
+
+.compare-col:first-child .compare-col-title {
+  color: #2b2a26;
+}
+
+.compare-col:first-child .compare-col-sub,
+.compare-col:first-child .compare-col-desc {
+  color: #6e685d;
+}
+
+/* 右栏：现代清新（晨雾白 #F7FAF8 + 深苔墨 + 思源黑体 + 柠檬茶黄标签） */
+.compare-col:last-child {
+  background-color: #f7faf8;
+  color: #1e2b27;
+  font-family: var(--font-modern);
+  border-left: 2px solid var(--accent-amber); /* 茶汤琥珀分界线！ */
+}
+
+.compare-col:last-child .era-pill {
+  color: #4f4616;
+  background-color: rgba(232, 211, 106, 0.35);
+}
+
+.compare-col:last-child .compare-col-title {
+  color: #1e2b27;
+  font-weight: 500;
+}
+
+.compare-col:last-child .compare-col-sub,
+.compare-col:last-child .compare-col-desc {
+  color: #62716b;
+}
+
+.compare-col {
+  padding: clamp(1.8rem, 3.2vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.era-pill {
+  align-self: flex-start;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+}
+
+.compare-col-title {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.compare-col-sub {
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+}
+
+.compare-col-desc {
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+/* 千年回响 —— 茶汤琥珀色点题 */
+.compare-echo {
+  margin-top: 1.35rem;
+  padding: 1.05rem 1.35rem;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent-amber);
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  line-height: 1.85;
+  box-shadow: 0 6px 20px rgba(30, 43, 39, 0.04);
+}
+
+/* ==========================================================================
+   第五幕 · 底部三栏当代茶生活画报（清新圆角 + 悬浮感）
+   ========================================================================== */
+.rk-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.rk-triptych-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 0.9rem 0.9rem 1.5rem;
+  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--rule-hairline);
+  box-shadow: 0 10px 28px rgba(30, 43, 39, 0.05);
+  transition: transform 240ms var(--ease-museum), box-shadow 240ms var(--ease-museum);
+}
+
+.rk-triptych-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(30, 43, 39, 0.09);
+}
+
+.rk-triptych-img {
+  width: 100%;
+  aspect-ratio: 4 / 4;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--bg-canvas-elevated);
+}
+
+.rk-triptych-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(1.05) saturate(1.06);
+  transition: transform 700ms var(--ease-museum);
+}
+
+.rk-triptych-card:hover img {
+  transform: scale(1.04);
+}
+
+.rk-triptych-title {
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-primary);
+}
+
+.rk-triptych-desc {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  line-height: 1.8;
+  max-width: 28ch;
+}
+
+.back-to-song-btn {
+  margin-top: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 1.5rem;
+  font-size: var(--text-sm);
+  letter-spacing: 0.16em;
+  color: var(--ink-primary);
+  border: 1px solid var(--accent-amber);
+  border-radius: 999px;
+  background-color: rgba(200, 161, 90, 0.08);
+  transition: background-color 160ms var(--ease-museum),
+              color 160ms var(--ease-museum),
+              transform 120ms var(--ease-museum);
+}
+
+.back-to-song-btn:hover {
+  background-color: var(--accent-amber);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   古今切换过场动画：Google Flow 茶汤时空视频过场
+   ========================================================================== */
+.era-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.era-curtain.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.curtain-panel {
+  position: absolute;
+  inset: 0;
+  background-color: #f7faf8;
+}
+
+.curtain-panel.to-song {
+  background-color: #f2ede2;
+}
+
+.curtain-panel.to-modern {
+  background-color: #f7faf8;
+}
+
+.curtain-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.curtain-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* 仅底部极轻暗角衬字，画面中央 100% 通透无遮挡 */
+  background: linear-gradient(
+    to top,
+    rgba(16, 24, 20, 0.46) 0%,
+    rgba(16, 24, 20, 0.12) 18%,
+    rgba(16, 24, 20, 0) 36%
+  );
+}
+
+.curtain-caption {
+  position: absolute;
+  left: clamp(1.75rem, 5vw, 4rem);
+  bottom: clamp(2rem, 5.2vh, 3.4rem);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  text-align: left;
+  padding: 0;
+  background: none;
+  opacity: 0;
+}
+
+.curtain-main-text {
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: #fafbf8;
+  text-shadow: 0 2px 14px rgba(10, 16, 13, 0.45);
+}
+
+.curtain-amber-rule {
+  display: block;
+  width: 56px;
+  height: 1.5px;
+  background-color: #c8a15a;
+}
+
+.curtain-sub-text {
+  font-family: var(--font-modern);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: rgba(247, 250, 248, 0.82);
+  text-shadow: 0 1px 8px rgba(10, 16, 13, 0.45);
+}
+
+.curtain-skip-hint {
+  position: absolute;
+  right: clamp(1.75rem, 5vw, 4rem);
+  bottom: clamp(2.15rem, 5.4vh, 3.5rem);
+  z-index: 3;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: rgba(247, 250, 248, 0.72);
+  text-shadow: 0 1px 8px rgba(10, 16, 13, 0.45);
+}
+
+/* ==========================================================================
+   响应式适配
+   ========================================================================== */
+@media (max-width: 960px) {
+  .rk-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rk-hero-video-stage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .rk-spread,
+  .rk-spread.is-reversed {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+  }
+
+  .rk-spread::after {
+    display: none;
+  }
+
+  .rk-vertical-name {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .rk-vertical-cat {
+    writing-mode: horizontal-tb;
+    margin-top: 0;
+    margin-left: 0.75rem;
+  }
+
+  .compare-grid,
+  .rk-triptych {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-col:last-child {
+    border-left: none;
+    border-top: 2px solid var(--accent-amber);
+  }
+}

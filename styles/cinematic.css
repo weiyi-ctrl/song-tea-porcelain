@@ -1,0 +1,102 @@
+/* ==========================================================================
+   宋器茶录 × 东方茶事 · Cinematic Scroll Storytelling 正式样式层
+   （包含：动态分词遮罩、卷首展卷提示、现代茶粘性层叠卡片栈、滚轮驱动茶山画幅）
+   ========================================================================== */
+
+/* 1. 动态分词遮罩 (Kinetic Typography Split Reveal) */
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* 2. 卷首轻呼吸向下展卷提示 (Hero Scroll Cue) */
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 2.2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-secondary);
+  opacity: 0.82;
+}
+
+.hero-scroll-cue-line {
+  position: relative;
+  width: 36px;
+  height: 1px;
+  background: rgba(200, 161, 90, 0.35);
+  overflow: hidden;
+}
+
+.hero-scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c8a15a;
+  transform-origin: left;
+  animation: cueSlide 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes cueSlide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 3. 现代茶卷 · 粘性层叠茶鉴卡片栈 (Sticky Card Stack) */
+[data-sticky-stack] {
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  #rk-tea-spreads[data-sticky-stack] {
+    gap: 5.5rem;
+    padding-bottom: 4rem;
+  }
+
+  #rk-tea-spreads[data-sticky-stack] .rk-spread[data-stack-card] {
+    position: sticky;
+    top: 11.5vh;
+    background: rgba(247, 250, 248, 0.96);
+    border: 1px solid rgba(47, 125, 98, 0.14);
+    border-radius: 16px;
+    padding: clamp(1.6rem, 2.8vw, 2.4rem);
+    box-shadow: 0 -12px 36px rgba(24, 42, 36, 0.06);
+    transform-origin: center top;
+    will-change: transform, opacity;
+  }
+
+  #rk-tea-spreads[data-sticky-stack] .rk-spread[data-stack-card]:nth-child(2) {
+    top: 13vh;
+  }
+  #rk-tea-spreads[data-sticky-stack] .rk-spread[data-stack-card]:nth-child(3) {
+    top: 14.5vh;
+  }
+  #rk-tea-spreads[data-sticky-stack] .rk-spread[data-stack-card]:nth-child(4) {
+    top: 16vh;
+  }
+}
+
+/* 4. 滚轮驱动茶山过场画幅 (Scroll-Scrubbed Media) */
+.rk-wide-banner[data-progress-scene] {
+  overflow: hidden;
+}
+
+.rk-wide-banner[data-progress-scene] [data-progress-media] {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue-line::after {
+    animation: none;
+  }
+}

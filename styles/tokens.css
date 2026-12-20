@@ -1,0 +1,64 @@
+/* ==========================================================================
+   宋器茶录 · 设计系统变量
+   宋代 · 清秀色板（宣纸白 #F2EDE2 + 汝窑天青 #8FAAA1 + 松烟墨 #2B2A26 + 朱砂 #A8402F）
+   古今过渡色：茶汤琥珀 #C8A15A
+   ========================================================================== */
+
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("../assets/fonts/LXGWWenKaiLite-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 宋代 · 清秀（暖、灰、静、留白） */
+  --bg-canvas: #f2ede2;            /* 宣纸白 */
+  --bg-canvas-elevated: #e6ddcb;   /* 绢本黄 */
+  --bg-canvas-subtle: #ded4c0;
+  --bg-spotlight: rgba(255, 253, 248, 0.58);
+
+  --ink-primary: #2b2a26;          /* 松烟墨 */
+  --ink-secondary: #6e685d;        /* 淡墨灰 */
+  --ink-muted: #8a8275;
+
+  --accent-celadon-bg: #8faaa1;    /* 汝窑天青（色块/装饰） */
+  --accent-celadon: #4a6b61;       /* 深天青（文字/链接，对比度 >= 4.5:1） */
+  --accent-celadon-soft: rgba(143, 170, 161, 0.28);
+  --accent-cinnabar: #a8402f;      /* 朱砂红（仅用于印章与关键序数） */
+
+  /* 古今共用过渡色：茶汤琥珀 */
+  --accent-amber: #c8a15a;
+  --accent-amber-soft: rgba(200, 161, 90, 0.24);
+
+  /* 线条：淡墨线 */
+  --rule-hairline: rgba(43, 42, 38, 0.15);
+  --rule-strong: rgba(43, 42, 38, 0.3);
+
+  /* 宋代字体：霞鹜文楷 */
+  --font-song: "LXGW WenKai", "LXGW WenKai TC", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  --font-modern: "Noto Sans SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: var(--font-song);
+  --font-sans: var(--font-song);
+
+  /* 字号比例 */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1.03rem;
+  --text-md: 1.14rem;
+  --text-lg: clamp(1.35rem, 2.2vw, 1.72rem);
+  --text-xl: clamp(1.9rem, 3.5vw, 2.6rem);
+  --text-display: clamp(2.75rem, 5.5vw, 4.45rem);
+
+  /* 留白与版心（紧凑均衡的博物馆节奏） */
+  --container-max: 1140px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(3.25rem, 6.5vh, 5rem);
+
+  /* 动效曲线 */
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 720ms;
+}
