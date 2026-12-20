@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-era="song">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宋器茶录 · 宋代茶道与名窑器物志</title>
+  <meta
+    name="description"
+    content="聚焦宋代茶道与名窑瓷器的一体化数字展陈：天青浅瓷灰画卷中，360° 赏析 3D 名窑瓷器，亲手击拂体验《大观茶论》七汤点茶。"
+  />
+  <link rel="stylesheet" href="styles/tokens.css?v=28" />
+  <link rel="stylesheet" href="styles/main.css?v=28" />
+  <link rel="stylesheet" href="styles/modern.css?v=28" />
+  <link rel="stylesheet" href="styles/cinematic.css?v=28" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+  <!-- 古今切换过场动画：Google Flow 茶汤时空视频过场 -->
+  <div id="era-curtain" class="era-curtain" aria-hidden="true">
+    <div id="era-curtain-panel" class="curtain-panel"></div>
+    <video
+      id="era-transition-video"
+      class="curtain-video"
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source src="assets/videos/flow-transition.mp4?v=19" type="video/mp4" />
+    </video>
+    <div class="curtain-scrim"></div>
+    <div id="era-curtain-caption" class="curtain-caption">
+      <p id="curtain-main-text" class="curtain-main-text">千年一盏 · 步入当代</p>
+      <span class="curtain-amber-rule"></span>
+      <p id="curtain-sub-text" class="curtain-sub-text">FROM SONG DYNASTY TO CONTEMPORARY TEA</p>
+    </div>
+    <span class="curtain-skip-hint">点击任意处跳过</span>
+  </div>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a id="brand-link" href="#top" class="brand" aria-label="返回卷首">
+        <span id="brand-seal" class="brand-seal" aria-hidden="true">宋</span>
+        <span id="brand-name" class="brand-name">宋器茶录</span>
+      </a>
+
+      <div class="era-switcher" role="group" aria-label="切换宋代茶与现代茶">
+        <button type="button" class="era-btn" data-era-target="song" aria-pressed="true">宋代茶</button>
+        <button type="button" class="era-btn" data-era-target="modern" aria-pressed="false">现代茶</button>
+      </div>
+
+      <nav id="nav-song" class="site-nav" aria-label="宋代茶章节导览">
+        <a class="nav-link is-active" href="#top">卷首</a>
+        <a class="nav-link" href="#kilns">名窑三维</a>
+        <a class="nav-link" href="#diancha">击拂点茶</a>
+        <a class="nav-link" href="#chabaixi">茶百戏</a>
+        <a class="nav-link" href="#utensils">一席茶器</a>
+      </nav>
+
+      <nav id="nav-modern" class="site-nav" aria-label="现代茶章节导览" hidden>
+        <a class="nav-link is-active" href="#modern-top">茶之仪</a>
+        <a class="nav-link" href="#modern-teas">当代茶鉴</a>
+        <a class="nav-link" href="#modern-compare">古今对照</a>
+        <a class="nav-link" href="#modern-life">茶生活</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="volume-song" class="era-volume">
+  <main>
+    <!-- 第一幕 · 卷首 -->
+    <section id="top" class="hero" data-parallax-section aria-label="卷首">
+      <img src="assets/images/ornament-song-plum.jpg" alt="" aria-hidden="true" class="tea-ornament orn-hero-bl" />
+      <img src="assets/images/ornament-song-smoke.jpg" alt="" aria-hidden="true" class="tea-ornament orn-hero-tr" />
+      <div class="container hero-grid">
+        <div class="hero-copy" data-parallax-layer data-speed="-0.1">
+          <div class="hero-heading-group">
+            <span class="hero-vertical-note" aria-hidden="true">雨过天青 · 器以载道</span>
+            <h1 class="hero-title" data-split-reveal>宋器茶录</h1>
+          </div>
+          <p class="hero-lead">
+            茶兴于唐，而盛于宋。当沸水沿黑釉盏壁缓缓注入，茶筅击拂出如雪沫饽，瓷器的天青釉色、胎骨弧度与温润火候，便在那一盏茶汤之间显露出东方造物的极境。
+          </p>
+          <div class="hero-actions">
+            <a href="#kilns" class="text-action">旋转观器</a>
+            <a href="#diancha" class="text-action">亲手点茶</a>
+          </div>
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span class="hero-scroll-cue-line"></span>
+            <span>向下展卷 · SCROLL</span>
+          </div>
+        </div>
+
+        <figure class="hero-visual" data-parallax-layer data-speed="0.08">
+          <div class="vessel-stage-aura" aria-hidden="true"></div>
+          <video
+            class="seamless-vessel hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-label="宋代建窑黑釉兔毫盏与汝窑天青茶碗动态微电影，茶烟袅袅升起"
+          >
+            <source src="assets/videos/flow-song-steam.mp4" type="video/mp4" />
+          </video>
+          <figcaption class="hero-caption">汝窑天青与建窑兔毫 · 盏中茶烟袅袅</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 第二幕 · 3D 名窑器物旋转鉴赏台 -->
+    <section id="kilns" class="scroll-section" aria-labelledby="kilns-heading">
+      <img src="assets/images/ornament-song-plum.jpg" alt="" aria-hidden="true" class="tea-ornament ornament-song-tr" loading="lazy" />
+      <img src="assets/images/ornament-song-bamboo.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mid-bl" loading="lazy" />
+      <div class="container">
+        <header class="section-header">
+          <h2 id="kilns-heading" class="section-title" data-split-reveal>四窑器型三维鉴赏</h2>
+          <p class="section-intro" data-reveal-item>
+            宋瓷之美在器型骨相与单色釉光。切换下方四座名窑，拖拽可 360° 旋转赏析，亦可切换胎骨线框或器型剖面，细察束口、圈足与釉面流光。
+          </p>
+        </header>
+
+        <div id="kiln-tablist" class="kiln-tabs" data-reveal-item role="tablist" aria-label="宋代名窑茶器选择"></div>
+
+        <div id="vessel-panel" class="vessel-showcase" role="tabpanel" aria-live="polite">
+          <div class="vessel-3d-stage" data-reveal-item>
+            <div id="vessel-3d-container" class="vessel-3d-canvas-wrap" aria-label="可拖拽旋转的三维瓷器模型">
+              <span class="stage-hint">拖拽旋转 · 滚轮缩放</span>
+            </div>
+
+            <div class="stage-controls">
+              <div class="mode-group" role="group" aria-label="三维视图模式">
+                <button type="button" class="mode-btn" data-view-mode="glaze" aria-pressed="true">釉面实景</button>
+                <button type="button" class="mode-btn" data-view-mode="wireframe" aria-pressed="false">胎骨线框</button>
+                <button type="button" class="mode-btn" data-view-mode="section" aria-pressed="false">器型剖面</button>
+              </div>
+
+              <div class="mode-group" role="group" aria-label="快速视角切换">
+                <button type="button" class="mode-btn" data-camera-preset="rim">俯观口沿</button>
+                <button type="button" class="mode-btn" data-camera-preset="foot">细观底足</button>
+                <button type="button" class="mode-btn" data-camera-preset="default">复位</button>
+              </div>
+
+              <label class="light-control" for="light-angle-slider">
+                <span>游光角度</span>
+                <input
+                  id="light-angle-slider"
+                  class="light-slider"
+                  type="range"
+                  min="0"
+                  max="360"
+                  value="42"
+                  aria-label="调节展台光源照射角度"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="vessel-placard" data-reveal-item>
+            <div class="vessel-title-row">
+              <h3 id="vessel-name" class="vessel-name"></h3>
+              <span id="vessel-era" class="vessel-era"></span>
+            </div>
+
+            <blockquote class="vessel-quote">
+              <span id="vessel-quote-text"></span>
+              <cite id="vessel-quote-source" class="vessel-quote-source"></cite>
+            </blockquote>
+
+            <p id="vessel-desc" class="vessel-desc"></p>
+
+            <dl class="vessel-specs">
+              <div class="spec-item">
+                <dt class="spec-label">釉色标本</dt>
+                <dd class="spec-value">
+                  <span id="vessel-glaze-swatch" class="glaze-swatch" aria-hidden="true"></span>
+                  <span id="vessel-glaze-name"></span>
+                </dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-label">窑火气氛</dt>
+                <dd id="vessel-firing" class="spec-value"></dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-label">器物规制</dt>
+                <dd id="vessel-dimensions" class="spec-value"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三幕 · 沉浸式击拂点茶与七汤仪轨 -->
+    <section id="diancha" class="scroll-section" aria-labelledby="diancha-heading">
+      <img src="assets/images/ornament-song-whisk.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mid-tr" loading="lazy" />
+      <img src="assets/images/ornament-song-smoke.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mid-bl" loading="lazy" />
+      <div class="container">
+        <header class="section-header">
+          <h2 id="diancha-heading" class="section-title" data-split-reveal>七汤点茶 · 亲手击拂</h2>
+          <p class="section-intro" data-reveal-item>
+            据宋徽宗《大观茶论》，点茶须经七次注汤击拂。在右侧建盏中按住鼠标画圈搅动茶筅，或点选左侧七汤步骤，亲眼见证茶膏化作雪沫咬盏。
+          </p>
+        </header>
+
+        <div class="diancha-layout">
+          <div id="diancha-step-list" class="diancha-steps" data-reveal-item aria-label="七汤点茶步骤"></div>
+
+          <aside class="diancha-detail" data-reveal-item aria-live="polite">
+            <div class="whisk-arena">
+              <div
+                id="whisk-stage"
+                class="whisk-stage-3d"
+                aria-label="三维互动建窑茶盏：按住画圈击拂茶汤"
+              >
+                <span class="stage-hint">按住画圈击拂茶筅</span>
+              </div>
+
+              <div class="whisk-toolbar">
+                <div class="whisk-progress-wrap">
+                  <div class="whisk-progress-label">
+                    <span>盏内击拂成沫</span>
+                    <span id="whisk-percent">6%</span>
+                  </div>
+                  <div class="whisk-progress-track">
+                    <div id="whisk-progress-fill" class="whisk-progress-fill"></div>
+                  </div>
+                </div>
+                <div class="whisk-actions">
+                  <button type="button" id="whisk-nudge-btn" class="whisk-action-btn">注汤击拂</button>
+                  <button type="button" id="whisk-reset-btn" class="whisk-action-btn">重起一盏</button>
+                  <a href="#chabaixi" id="whisk-to-art-btn" class="whisk-action-btn whisk-art-link">入戏作画</a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 id="diancha-detail-title" class="diancha-detail-title"></h3>
+              <p id="diancha-classic" class="diancha-classic"></p>
+            </div>
+
+            <p id="diancha-prose" class="diancha-prose"></p>
+
+            <dl class="diancha-metrics">
+              <div class="spec-item">
+                <dt class="spec-label">注汤分寸</dt>
+                <dd id="diancha-water" class="spec-value"></dd>
+              </div>
+              <div class="spec-item">
+                <dt class="spec-label">盏面沫相</dt>
+                <dd id="diancha-foam" class="spec-value"></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四幕 · 茶百戏（水丹青作画与雅集纪念卡） -->
+    <section id="chabaixi" class="scroll-section" aria-labelledby="chabaixi-heading">
+      <img src="assets/images/ornament-song-plum.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mid-tr" loading="lazy" />
+      <div class="container">
+        <header class="section-header">
+          <h2 id="chabaixi-heading" class="section-title" data-split-reveal>茶百戏 · 盏面水丹青</h2>
+          <p class="section-intro" data-reveal-item>
+            七汤既成，雪沫咬盏不散。宋人以茶匙蘸汤，在乳白茶沫上勾勒花木山水，谓之“茶百戏”。你可以在左侧建盏中亲手落笔，或择一帧宋画起稿添韵，最后导出带朱砂印记的专属纪念卡。
+          </p>
+        </header>
+
+        <div class="chabaixi-layout">
+          <div class="chabaixi-stage" data-reveal-item>
+            <canvas
+              id="chabaixi-canvas"
+              class="chabaixi-canvas"
+              aria-label="茶百戏作画区：在建盏雪沫上按住拖拽绘制水丹青"
+            ></canvas>
+            <p class="hero-caption">在雪沫内按住绘制 · 笔速越缓，茶韵越浓</p>
+          </div>
+
+          <div class="chabaixi-panel" data-reveal-item>
+            <div class="chabaixi-group">
+              <span class="spec-label">茶汤墨色</span>
+              <div class="mode-group" role="group" aria-label="选择茶汤墨色">
+                <button type="button" class="mode-btn" data-pigment="deep" aria-pressed="true">
+                  <span class="pigment-dot" style="background:#4a3826" aria-hidden="true"></span>浓茶褐
+                </button>
+                <button type="button" class="mode-btn" data-pigment="jade" aria-pressed="false">
+                  <span class="pigment-dot" style="background:#586b52" aria-hidden="true"></span>淡茶青
+                </button>
+                <button type="button" class="mode-btn" data-pigment="water" aria-pressed="false">
+                  <span class="pigment-dot" style="background:#f4f0e4" aria-hidden="true"></span>清水留白
+                </button>
+              </div>
+            </div>
+
+            <div class="chabaixi-group">
+              <span class="spec-label">茶匙笔锋</span>
+              <div class="mode-group" role="group" aria-label="选择茶匙粗细">
+                <button type="button" class="mode-btn" data-brush="fine" aria-pressed="true">细匙</button>
+                <button type="button" class="mode-btn" data-brush="medium" aria-pressed="false">中毫</button>
+                <button type="button" class="mode-btn" data-brush="wash" aria-pressed="false">晕染</button>
+              </div>
+            </div>
+
+            <div class="chabaixi-group">
+              <span class="spec-label">宋画意象起稿（可在此之上继续添笔）</span>
+              <div class="mode-group" role="group" aria-label="宋画模板起稿">
+                <button type="button" class="mode-btn" data-template="plum">寒梅一枝</button>
+                <button type="button" class="mode-btn" data-template="bamboo">竹影清风</button>
+                <button type="button" class="mode-btn" data-template="mountain">远山孤舟</button>
+              </div>
+            </div>
+
+            <div class="chabaixi-group">
+              <label class="spec-label" for="chabaixi-inscription">雅集纪念卡题字</label>
+              <input
+                id="chabaixi-inscription"
+                class="inscription-input"
+                type="text"
+                maxlength="18"
+                value="雪沫乳花浮午盏"
+                placeholder="输入四至十二字题记"
+              />
+            </div>
+
+            <div class="chabaixi-actions">
+              <button type="button" id="chabaixi-undo" class="whisk-action-btn">撤销一笔</button>
+              <button type="button" id="chabaixi-clear" class="whisk-action-btn">重拭盏面</button>
+              <button type="button" id="chabaixi-export" class="export-seal-btn">导出雅集纪念卡</button>
+            </div>
+            <p id="chabaixi-status" class="chabaixi-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五幕 · 一席茶器微解 -->
+    <section id="utensils" class="scroll-section" aria-labelledby="utensils-heading">
+      <img src="assets/images/ornament-song-whisk.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mid-tr" loading="lazy" />
+      <img src="assets/images/ornament-song-bamboo.jpg" alt="" aria-hidden="true" class="tea-ornament ornament-song-bl" loading="lazy" />
+      <div class="container">
+        <header class="section-header">
+          <h2 id="utensils-heading" class="section-title" data-split-reveal>一席茶器微解</h2>
+          <p class="section-intro" data-reveal-item>
+            点茶并非一人独舞，而是金、竹、绢、瓷各司其职的合奏。五件核心茶器，构成了宋代文人案头最克制的日常秩序。
+          </p>
+        </header>
+
+        <div class="utensils-stage">
+          <figure class="vessel-visual-frame" data-reveal-item>
+            <div class="vessel-stage-aura" aria-hidden="true"></div>
+            <img
+              src="assets/images/utensils-celadon.jpg"
+              alt="宋代点茶茶席器物静物：老竹茶筅、青瓷茶罐与建窑黑釉茶盏"
+              class="seamless-vessel"
+              width="520"
+              height="520"
+              loading="lazy"
+            />
+            <figcaption class="hero-caption">茶筅、青瓷茶罐与黑釉建盏 · 案头清供</figcaption>
+          </figure>
+
+          <div id="utensils-list" class="utensils-list" data-reveal-item></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 第五幕 · 卷尾余韵 -->
+  <footer class="scroll-section colophon" data-footer-parallax>
+    <img src="assets/images/ornament-song-smoke.jpg" alt="" aria-hidden="true" class="tea-ornament orn-footer-l" loading="lazy" />
+    <img src="assets/images/ornament-song-plum.jpg" alt="" aria-hidden="true" class="tea-ornament orn-footer-r" loading="lazy" />
+    <div class="container colophon-inner">
+      <p class="colophon-quote" data-split-reveal>
+        “茶之为物，擅瓯闽之秀气，钟山川之灵禀，祛襟涤滞，致清导和，则非庸人孺子可得而知矣。”
+      </p>
+      <p class="colophon-source">北宋 · 徽宗《大观茶论》序</p>
+      <div class="colophon-seal" aria-label="宋器茶录朱砂印章">
+        <span>宋</span><span>器</span><span>茶</span><span>录</span>
+      </div>
+      <p class="colophon-foot">宋器茶录 · 器物志数字展陈</p>
+      <button type="button" class="back-to-song-btn" data-switch-era="modern">步入当代 · 现代茶卷</button>
+    </div>
+  </footer>
+  </div>
+
+  <!-- ======================================================================
+       下卷 · 现代茶（东方茶事 · Rikumo 极简杂志画报风）
+       ====================================================================== -->
+  <div id="volume-modern" class="era-volume" hidden>
+    <main>
+      <!-- 第一幕 · 宽幅注茶视频 + 素白留白卷首 -->
+      <section id="modern-top" class="rk-hero" aria-label="现代茶卷首">
+        <img src="assets/images/ornament-modern-jasmine.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mod-hero-tr" />
+        <img src="assets/images/ornament-modern-sprig.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mod-hero-bl" />
+        <div class="container">
+          <div class="rk-hero-grid">
+            <div class="rk-hero-panel rk-hero-video-stage">
+              <span class="rk-vertical-badge" aria-hidden="true">东方茶事</span>
+              <video
+                class="rk-hero-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="茶壶将金黄茶汤缓缓注入茶杯的宽幅实景动态镜头"
+              >
+                <source src="assets/videos/modern-hero-pour.mp4?v=27" type="video/mp4" />
+              </video>
+            </div>
+
+            <div class="rk-hero-copy">
+              <p class="rk-kicker">一壶清汤 · 遇见当代茶日常<br />CONTEMPORARY EASTERN TEA</p>
+              <div>
+                <h1 class="rk-hero-title">
+                  茶 之 仪
+                  <span class="rk-hero-en">RITUAL &amp; MODERNITY</span>
+                </h1>
+                <p class="rk-hero-desc">
+                  热汤倾注，叶香舒展。从宋代团茶击拂的精致雅集，到今日的明前清绿、武夷岩韵、低温冷萃与冬日围炉，一杯好茶褪去繁复规仪，以更清澈、松弛的姿态融入每一个当代日常。
+                </p>
+                <a href="#modern-teas" class="rk-inline-link">展阅当代茶鉴</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二幕 · 错落实物茶鉴画报（Z 字形杂志展开） -->
+      <section id="modern-teas" class="scroll-section" aria-labelledby="modern-teas-heading">
+        <img src="assets/images/ornament-modern-sprig.jpg" alt="" aria-hidden="true" class="tea-ornament ornament-modern-tr" loading="lazy" />
+        <img src="assets/images/ornament-modern-leaves.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mod-mid-l" loading="lazy" />
+        <img src="assets/images/ornament-modern-jasmine.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mod-mid-r" loading="lazy" />
+        <img src="assets/images/ornament-modern-citrus.jpg" alt="" aria-hidden="true" class="tea-ornament orn-mod-bot-l" loading="lazy" />
+        <div class="container">
+          <header class="section-header">
+            <h2 id="modern-teas-heading" class="section-title" data-split-reveal>当代茶鉴 · 实物赏味</h2>
+            <p class="section-intro" data-reveal-item>
+              甄选四款最具代表性的当代中国茶饮——从西湖明前绿茶、丹霞岩茶到都市冷萃与现点抹茶，以直观实物影像呈现汤色与风味，点开「冲泡详录」即可查阅水温与出汤节奏。
+            </p>
+          </header>
+
+          <div id="rk-tea-spreads" class="rk-spreads" data-sticky-stack></div>
+        </div>
+      </section>
+
+      <!-- 第三幕 · 宽幅氛围动态茶山横幅 -->
+      <div class="container">
+        <div class="rk-wide-banner" data-progress-scene>
+          <video
+            class="rk-banner-video"
+            data-progress-media
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="assets/images/modern-mist.jpg"
+            aria-label="晨雾在翠绿中国茶山间缓缓流动的动态实景"
+          >
+            <source src="assets/videos/flow-modern-mist.mp4" type="video/mp4" />
+          </video>
+          <div class="rk-wide-banner-inner">
+            <p class="rk-wide-title" data-progress-copy>器 随 世 变 · 味 守 本 真</p>
+            <p class="rk-wide-sub" data-progress-copy>FROM SONG DIANCHA TO CONTEMPORARY TEA TABLE</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第四幕 · 古今茶事对照 -->
+      <section id="modern-compare" class="scroll-section" aria-labelledby="compare-heading">
+        <img src="assets/images/ornament-song-plum.jpg" alt="" aria-hidden="true" class="tea-ornament orn-cmp-l" loading="lazy" />
+        <img src="assets/images/ornament-modern-sprig.jpg" alt="" aria-hidden="true" class="tea-ornament orn-cmp-r" loading="lazy" />
+        <div class="container">
+          <header class="section-header">
+            <h2 id="compare-heading" class="section-title" data-split-reveal>古今茶事对照</h2>
+            <p class="section-intro" data-reveal-item>
+              千年之间，茶从宋代文人的团茶点饮，演化为今日覆盖六大茶类、工夫盖碗与新式茶饮的日常风物。切换下方四个维度，细看宋代与现代的承袭与流变。
+            </p>
+          </header>
+
+          <div id="compare-tablist" class="compare-tabs" data-reveal-item role="tablist" aria-label="古今茶事对比维度"></div>
+
+          <div class="compare-grid" data-reveal-item role="tabpanel" aria-live="polite">
+            <article class="compare-col">
+              <span class="era-pill">宋代 · 建炎至临安</span>
+              <h3 id="cmp-song-title" class="compare-col-title"></h3>
+              <p id="cmp-song-sub" class="compare-col-sub"></p>
+              <p id="cmp-song-desc" class="compare-col-desc"></p>
+            </article>
+            <article class="compare-col">
+              <span class="era-pill">当代 · 二十一世纪</span>
+              <h3 id="cmp-modern-title" class="compare-col-title"></h3>
+              <p id="cmp-modern-sub" class="compare-col-sub"></p>
+              <p id="cmp-modern-desc" class="compare-col-desc"></p>
+            </article>
+          </div>
+
+          <p id="cmp-echo" class="compare-echo"></p>
+        </div>
+      </section>
+
+      <!-- 第五幕 · 底部三栏当代茶生活画报 -->
+      <section id="modern-life" class="scroll-section" aria-labelledby="life-heading">
+        <img src="assets/images/ornament-modern-citrus.jpg" alt="" aria-hidden="true" class="tea-ornament ornament-modern-tr" loading="lazy" />
+        <img src="assets/images/ornament-modern-leaves.jpg" alt="" aria-hidden="true" class="tea-ornament ornament-modern-bl" loading="lazy" />
+        <div class="container">
+          <header class="section-header">
+            <h2 id="life-heading" class="section-title" data-split-reveal>当代茶生活场景</h2>
+            <p class="section-intro" data-reveal-item>
+              当传统走下展柜融入生活，茶便化作原木茶空间的片刻静谧、案头一盏工夫清欢与冬日炉边的暖意烟火。
+            </p>
+          </header>
+
+          <div class="rk-triptych">
+            <article class="rk-triptych-card" data-reveal-item>
+              <div class="rk-triptych-img">
+                <img src="assets/images/modern-space.jpg" alt="日光映照的现代原木茶空间" loading="lazy" />
+              </div>
+              <h3 class="rk-triptych-title">城市茶空间</h3>
+              <p class="rk-triptych-desc">以原木、自然光影与留白承接宋画意境，在喧嚣都市中辟出一方松弛清谈之所。</p>
+            </article>
+
+            <article class="rk-triptych-card" data-reveal-item>
+              <div class="rk-triptych-img">
+                <img src="assets/images/tea-oolong.jpg" alt="白瓷工夫茶杯与琥珀乌龙茶汤" loading="lazy" />
+              </div>
+              <h3 class="rk-triptych-title">工夫盖碗对坐</h3>
+              <p class="rk-triptych-desc">薄胎白瓷不夺茶香，沸水高冲、数秒快出，与三五好友细品山场与焙火的层次。</p>
+            </article>
+
+            <article class="rk-triptych-card" data-reveal-item>
+              <div class="rk-triptych-img">
+                <img src="assets/images/tea-weilu.jpg?v=14" alt="现代中式围炉煮茶，泥炉炭火烤橘煮茶" loading="lazy" />
+              </div>
+              <h3 class="rk-triptych-title">围炉煮茶</h3>
+              <p class="rk-triptych-desc">一方炭炉、一壶陈年老白茶，炉网慢烤红枣柑橘，把宋人围坐清赏转译为当代松弛社交。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 现代卷尾 · 千年回响 -->
+    <footer class="scroll-section colophon" data-footer-parallax>
+      <img src="assets/images/ornament-modern-jasmine.jpg" alt="" aria-hidden="true" class="tea-ornament orn-footer-l" loading="lazy" />
+      <img src="assets/images/ornament-modern-sprig.jpg" alt="" aria-hidden="true" class="tea-ornament orn-footer-r" loading="lazy" />
+      <div class="container colophon-inner">
+        <p class="colophon-quote" data-split-reveal>
+          “一盏茶穿过千年光阴：宋人点出雪沫咬盏，今人泡出山场清欢。器虽随时代而新，心中那份清和澄明从未远去。”
+        </p>
+        <p class="colophon-source">东方茶事 · 当代卷</p>
+        <button type="button" class="back-to-song-btn" data-switch-era="song">回望上卷 · 宋代茶录</button>
+        <p class="colophon-foot">宋器茶录 × 东方茶事 · 古今双卷数字展陈</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scripts/vendor/gsap.min.js"></script>
+  <script src="scripts/vendor/ScrollTrigger.min.js"></script>
+  <script src="scripts/vendor/lenis.min.js"></script>
+  <script type="module" src="scripts/app.js?v=29"></script>
+</body>
+</html>
